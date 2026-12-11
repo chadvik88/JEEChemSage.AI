@@ -116,7 +116,10 @@ git clone https://github.com/chadvik88/JEEChemSage.AI.git
 cd JEEChemSage.AI
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py
+python -m core.quiz --limit 4
 ```
+
+`python -m core.quiz` prints labeled reactions from `data/jee_reactions.csv` so you can practice without starting Streamlit. The mechanism rules for the sample reactions (E2, SN1, SN2, E1, Hoffmann) are covered by `tests/test_mechanisms.py`.
 
 RDKit is installed from `rdkit-pypi` in `requirements.txt`. `train_model.py` only reads `data/jee_reactions.csv` when you run it, not when another module imports it.
 
