@@ -100,24 +100,27 @@ JeeChemSage.AI/
   - reaction: "benzamide + Br2 + KOH -> aniline + KBr + CO2"
     type: "Hoffmann Rearrangement"
 
-## Future Ideas:
-  - "ML-powered reaction classification (currently rule-based fallback)"
-  - "Intelligent MCQ difficulty levels"
-  - "Integration with NCERT & Allen chemistry syllabus"
-  - "Voice input (e.g., via Whisper API)"
-  - "Online hosting via Streamlit Cloud or Hugging Face Spaces"
+The saved classifier in `core/model/` is a count-vectorizer random forest, trained with `python train_model.py`. The app still has a rule-based reading of the mechanism beside that model. Topics such as ECFP fingerprints and VR are not part of this tree.
 
-## Installation:
+## Future Ideas
+
+- Intelligent MCQ difficulty levels
+- Integration with NCERT and Allen chemistry syllabus
+- Voice input
+- The Hugging Face space is already live: https://huggingface.co/spaces/charvik/JEEChemAI
+
+## Installation
+
 ```bash
-  - step: Clone the repository
-    command: "git clone https://github.com/yourusername/JeeChemSage.AI.git"
-  - step: Navigate into the project directory
-    command: "cd JeeChemSage.AI"
-  - step: Install dependencies (recommended inside a virtual environment)
-    command: "pip install -r requirements.txt"
-  - step: Run the Streamlit app
-    command: "streamlit run app/streamlit_app.py"
-  - tip: "If you see RDKit or SMILES parsing errors, make sure you’ve installed RDKit correctly"
-    command: "conda install -c rdkit rdkit"
+git clone https://github.com/chadvik88/JEEChemSage.AI.git
+cd JEEChemSage.AI
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+python -m core.quiz --limit 4
 ```
+
+`python -m core.quiz` prints labeled reactions from `data/jee_reactions.csv` so you can practice without starting Streamlit. The mechanism rules for the sample reactions (E2, SN1, SN2, E1, Hoffmann) are covered by `tests/test_mechanisms.py`.
+
+RDKit is installed from `rdkit-pypi` in `requirements.txt`. `train_model.py` only reads `data/jee_reactions.csv` when you run it, not when another module imports it.
+
 ## Tagline: "For students, by a student."

@@ -1,8 +1,7 @@
-from core.functional_groups import detect_functional_groups
-
 # Classifies reaction into known mechanism names
 
 def classify_mechanism(reactants, products):
+    from core.functional_groups import detect_functional_groups
     fg_reactants = []
     for smi in reactants:
         fg_reactants += detect_functional_groups(smi)
@@ -66,6 +65,24 @@ def get_explanation(mechanism, simple=False):
             "simple": (
                 "Like a chair gets empty (Br leaves), and someone else (H2O) walks in and sits down with a short pause in between!"
             )
+        },
+        "Hoffmann Rearrangement": {
+            "normal": (
+                "The Hoffmann rearrangement turns a primary amide into an amine with one fewer carbon. "
+                "Bromine and base create an isocyanate, and water then releases carbon dioxide."
+            ),
+            "simple": (
+                "The molecule drops one carbon, like snapping one Lego brick off the end, and what remains is an amine."
+            ),
+        },
+        "Williamson Ether Synthesis": {
+            "normal": (
+                "An alkoxide attacks an alkyl halide in one step and forms an ether. "
+                "It is an SN2 reaction, so a crowded halide reacts poorly."
+            ),
+            "simple": (
+                "One piece slides in as the leaving group slides out, and the join that remains is an ether."
+            ),
         },
         "E1 Dehydration": {
             "normal": (
